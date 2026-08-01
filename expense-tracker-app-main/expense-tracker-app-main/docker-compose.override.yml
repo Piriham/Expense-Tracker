@@ -1,0 +1,34 @@
+# Local dev override (auto-merged by `docker compose`).
+#
+# What this override does on top of docker-compose.yml:
+#   1. BUILD auth + user images from THIS repo's source (multi-stage Dockerfiles)
+#      instead of pulling the prebuilt saspal02/* images from Docker Hub.
+#   2. Tag the locally built images with clear local names.
+#   3. Expose auth (9898) and user (9810) ports so Postman can reach them directly.
+#   4. Point both services at the MySQL root user, because the auto-created app
+#      user lacks the CREATE DATABASE privilege that createDatabaseIfNotExist needs.
+#   5. Give userservice a JDBC URL with createDatabaseIfNotExist=true (its own
+#      application.properties omits it, unlike authservice).
+services:
+  authservice:
+    image: expensetracker/auth-service:local
+    build:
+      context: ./AuthService
+      dockerfile: Dockerfile
+    ports:
+      - "9898:9898"
+    environment:
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: password
+
+  userservice:
+    image: expensetracker/user-service:local
+    build:
+      context: ./Userservice
+      dockerfile: Dockerfile
+    ports:
+      - "9810:9810"
+    environment:
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: password
+      SPRING_DATASOURCE_URL: "jdbc:mysql://mysql:3306/userservice?useSSL=false&useUnicode=yes&characterEncoding=UTF-8&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true"

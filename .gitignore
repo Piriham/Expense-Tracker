@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Build output
+build/
+target/
+.gradle/
+dist/
+*.class
+
+# Android/iOS
+**/android/app/build/
+**/ios/Pods/
+**/ios/build/
+*.hprof
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Logs & env
+*.log
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build output (Eclipse/Gradle)
+bin/
+
+# Claude Code local settings
+.claude/
